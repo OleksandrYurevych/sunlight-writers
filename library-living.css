@@ -1,0 +1,16 @@
+/* Living reading room: lightweight, responsive, independent of page controls. */
+body{isolation:isolate;position:relative}
+#writers-live-library{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1;contain:strict;isolation:isolate}
+#writers-live-library .writers-library-scene{position:absolute;display:block;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 50%;user-select:none;opacity:0;transform:scale(1.025);animation:writersLibraryWalk 84s ease-in-out infinite alternate;will-change:transform,opacity}
+#writers-live-library .writers-library-scene:nth-child(2){animation-direction:alternate-reverse}
+@keyframes writersLibraryWalk{0%{transform:scale(1.025) translate(-.35%,.25%)}100%{transform:scale(1.09) translate(.5%,-.4%)}}
+#writers-live-library::after{content:"";position:absolute;inset:0;z-index:4;background:radial-gradient(ellipse at 50% 46%,#1c0d052c,transparent 64%),linear-gradient(180deg,#1d0c0509,#12070223);pointer-events:none}
+.writers-library-glow{position:absolute;inset:-12%;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 22% 32%,#ffc57128,transparent 30%),radial-gradient(ellipse at 83% 68%,#ffb65d27,transparent 25%);mix-blend-mode:screen;animation:writersLibraryBreath 17s ease-in-out infinite;opacity:.45;will-change:opacity,transform}
+@keyframes writersLibraryBreath{0%,100%{opacity:.25;transform:translate(-1%,-1%)}48%{opacity:.68;transform:translate(1%,.6%)}}
+.writers-library-dust{position:absolute;inset:0;z-index:3;pointer-events:none}
+.writers-library-dust i{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;background:#ffe5a4;color:#ffe6a7;box-shadow:0 0 6px currentColor;opacity:0;animation:writersLibraryDust var(--time) ease-in-out var(--delay) infinite;will-change:transform,opacity}
+@keyframes writersLibraryDust{0%,100%{transform:translate(0,8px) scale(.7);opacity:0}24%{opacity:.75}57%{transform:translate(var(--move),-38px) scale(1.1);opacity:.5}80%{opacity:.12}}
+#writers-live-library.writers-library-paused *{animation-play-state:paused!important}
+@media(max-width:760px) and (orientation:portrait){#writers-live-library .writers-library-scene{object-position:center center}.writers-library-dust i{box-shadow:0 0 4px currentColor}.writers-library-dust i:nth-child(n+12){display:none}}
+@media(prefers-reduced-motion:reduce){#writers-live-library .writers-library-scene,#writers-live-library .writers-library-glow,#writers-live-library .writers-library-dust i{animation:none!important;transform:none!important;will-change:auto}.writers-library-dust{display:none}}
+@media print{#writers-live-library{display:none!important}}
