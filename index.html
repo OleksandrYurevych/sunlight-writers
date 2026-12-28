@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#30151c">
+<meta name="theme-color" content="#4b2813">
 <meta name="description" content="Light of the Sun — an international community of writers, poets, readers and literature lovers.">
 <title>Writers &amp; Readers Union | Light of the Sun</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at top,#60362e 0%,#30151c 45%,#160f16 100%);color:#fff0d4;font-family:Georgia,serif}main{width:min(100%,760px);text-align:center;border:1px solid #ba9254;border-radius:24px;padding:clamp(24px,6vw,64px);background:#25151bd9;box-shadow:0 20px 70px #0007}.sun{font-size:64px;color:#ffd781;text-shadow:0 0 30px #ffbe55}h1{font-weight:normal;font-size:clamp(32px,6vw,60px);line-height:1.1;margin:18px 0}.brand{color:#e5bc77;letter-spacing:.16em;text-transform:uppercase;font:600 13px system-ui;letter-spacing:.16em}p{line-height:1.65;color:#e9d8c1;font-size:18px}nav{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:30px 0}a{color:#ffe4af}nav a{font:600 15px system-ui;text-decoration:none;padding:13px 20px;border:1px solid #b98d50;border-radius:9px;background:#43252d}nav a:hover,nav a:focus-visible{background:#68432f;outline:2px solid #ffd781;outline-offset:3px}footer{margin-top:32px;font:12px system-ui;color:#cbb99c;overflow-wrap:anywhere}.back{font:14px system-ui}
 
@@ -21,6 +22,42 @@ main .sun{color:#ffe1a2;text-shadow:0 0 20px #e9a547,0 0 35px #d78c26}
 nav a,.audio-btn{background:linear-gradient(145deg,#4f2b23,#321a1b);border-color:#c99b5d}
 nav a:hover,.audio-btn:hover{background:#6f4430}
 @media(max-width:760px){body{padding:20px 14px}body::before{background-image:linear-gradient(180deg,rgba(16,9,9,.1),rgba(17,10,13,.32)),url("./library-mobile.svg");background-position:32% center}main{padding:clamp(20px,5.5vw,35px);border-radius:20px;background:linear-gradient(145deg,rgba(34,18,18,.88),rgba(23,13,16,.78))}nav{gap:10px}nav a,.audio-btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}}
+
+.audio-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;align-items:start}
+.audio-card.audio-compact{display:block;border:0;padding:3px 0 6px;background:none;text-align:center;min-width:0}
+.audio-card.audio-compact .audio-resource{display:flex;flex-direction:column;align-items:center;gap:5px;margin:0;padding:3px 2px 5px;border:0;border-radius:13px;text-decoration:none;color:#ffedca;background:none}
+.audio-orbit{width:clamp(65px,12vw,96px);height:clamp(65px,12vw,96px);display:grid;place-items:center;border:1.5px solid #e1b870;border-radius:50%;background:radial-gradient(ellipse at 32% 24%,#564039,#27181c 65%,#1b1420);box-shadow:0 0 12px #ecb95137,inset 0 0 14px #eab27526;transition:transform .2s ease,box-shadow .2s ease}
+.audio-orbit svg{width:55%;height:55%;filter:drop-shadow(0 3px 4px #0005)}
+.audio-telegram{background:radial-gradient(ellipse at 35% 30%,#3cace9,#1777b1 60%,#15436b)}
+.audio-youtube{background:radial-gradient(ellipse at 32% 20%,#654044,#381e26 60%,#27141e)}
+.audio-resource:hover .audio-orbit,.audio-resource:focus-visible .audio-orbit{transform:translateY(-2px);box-shadow:0 0 16px #f3cb7a8c}
+.audio-card.audio-compact h3{font-size:clamp(11px,2.3vw,15px);line-height:1.28;font-weight:750;margin:1px 0;overflow-wrap:anywhere}
+.audio-card.audio-compact small{font:10px/1.25 system-ui;color:#e6c78f;overflow-wrap:anywhere}
+@media(max-width:420px){.audio-grid{gap:5px 3px}.audio-orbit{width:62px;height:62px}.audio-card.audio-compact .audio-resource{padding:2px 0;gap:4px}.audio-card.audio-compact h3{font-size:11px}.audio-card.audio-compact small{font-size:9px}}
+
+/* Amber reading-room palette, with an elegant editorial serif and legible controls. */
+:root{--book-gold:#ffd296;--book-cream:#fff1d6;--book-amber:#f3a444;--book-copper:#c9833c}
+html{background:#21160f}
+body{background:linear-gradient(150deg,#4b2b16,#251507);color:var(--book-cream);font-family:"Manrope",system-ui,sans-serif}
+body::before{background-image:linear-gradient(180deg,rgba(30,16,6,.09),rgba(28,13,3,.27)),url("./library-desktop.svg")}
+main{background:linear-gradient(145deg,rgba(65,36,15,.88),rgba(39,23,12,.85));border-color:#da9853;box-shadow:0 24px 70px #170c05b2,inset 0 0 0 3px #ffc16b18}
+h1{font-family:"Cormorant Garamond","Palatino Linotype",Georgia,serif;font-weight:600;font-size:clamp(37px,6.5vw,68px);line-height:.98;letter-spacing:-.025em;color:#fff1ce;text-shadow:0 3px 22px #e9953530}
+p{font-family:"Manrope",system-ui,sans-serif;font-weight:500;color:#f6dfbb;font-size:16px;line-height:1.65}
+main>p em{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;font-weight:600;color:#ffd49b}
+.brand{font-family:"Manrope",system-ui,sans-serif;color:#ffca87;font-weight:700}
+nav a,.audio-btn{font-family:"Manrope",system-ui,sans-serif;font-size:14px;font-weight:700;background:linear-gradient(145deg,#8a4a20,#522c14);border-color:#e0a75d;color:#fff0d0;box-shadow:0 3px 10px #1509002b}
+nav a:hover,.audio-btn:hover,nav a:focus-visible{background:linear-gradient(145deg,#b3672a,#77421d)}
+.audiobooks{background:linear-gradient(145deg,#4b2917e8,#38200fe8);border-color:#d78f48;padding:clamp(13px,3vw,23px);box-shadow:inset 0 0 25px #f0ad4510}
+.audio-top h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:31px;font-weight:700;line-height:1.1;color:#ffd793}
+.audio-intro{font-size:13px;color:#f6ddba}.audio-top select,.audio-form input,.audio-form textarea{background:#5a321a;border-color:#d08e4b;color:#fff0d4}
+.audio-card.audio-compact h3{font-family:"Manrope",system-ui,sans-serif;color:#ffedcd;font-weight:700}
+.audio-card.audio-compact small{color:#f2bc82;font-family:"Manrope",system-ui,sans-serif}
+.audio-orbit{border-color:#f7b86d;box-shadow:0 0 12px #ecac493e,inset 0 0 12px #e7a75a24;background:radial-gradient(ellipse at 32% 24%,#946032,#57311a 65%,#362414)}
+.audio-telegram{background:radial-gradient(ellipse at 35% 30%,#4aaaae,#246572 66%,#263d49)}
+.audio-youtube{background:radial-gradient(ellipse at 32% 20%,#a06338,#69391e 60%,#442818)}
+.audio-note,footer{color:#e9bc8d}a{color:#ffce90}
+@media(max-width:760px){body::before{background-image:linear-gradient(180deg,rgba(29,14,4,.10),rgba(24,12,2,.30)),url("./library-mobile.svg")}main{background:linear-gradient(145deg,rgba(65,36,15,.88),rgba(39,23,12,.83))}nav a,.audio-btn{font-size:13px}h1{font-size:clamp(34px,8vw,52px)}main>p em{font-size:20px}.audio-top h2{font-size:26px}}
+@media(max-width:420px){main{padding:18px 13px}.audiobooks{padding:12px 9px}.audio-top h2{font-size:24px}.audio-intro{font-size:12px}}
 </style>
 
 <script defer src="https://oleksandryurevych.github.io/sunlight-points/site-analytics.js?v=3809740"></script>
@@ -82,13 +119,30 @@ ru:{authWait:'Проверяем ваш аккаунт…',authRequired:'Доб�
 };
 const featured=[
 {title:'Архів Бізнес Аудіокниг Українською',url:'https://t.me/abizbookua',language:'Українська',description:'Архів аудіокниг про бізнес, фінанси та саморозвиток.'},
-{title:'Бізнес Аудіокниги Українською',url:'https://t.me/abizbook',language:'Українська',description:'Бізнес-література, фінанси та особистий розвиток.'}];
+{title:'Бізнес Аудіокниги Українською',url:'https://t.me/abizbook',language:'Українська',description:'Бізнес-література, фінанси та особистий розвиток.'},
+{title:'AB Publishing · Аудиокниги',url:'https://www.youtube.com/@-audioknigi',language:'Русский',description:'Канал издательства AB Publishing на YouTube.'}];
 let records=featured,locale=(navigator.language||'en').slice(0,2),loadState='',submitState='',busy=false,loaded=false;
 if(!translations[locale])locale='en';
 try{const saved=localStorage.getItem('sunlight-writers-audio-language');if(translations[saved])locale=saved}catch(e){}
 const t=()=>translations[locale];
 function safeUrl(input){let raw=input.trim();if(/^@[a-zA-Z0-9_]{5,32}$/.test(raw))raw='https://t.me/'+raw.slice(1);if(/^(?:t\.me|telegram\.me)\//i.test(raw))raw='https://'+raw;let u=new URL(raw);if(u.protocol!=='https:'||u.username||u.password||!u.hostname.includes('.'))throw Error('url');if(/^(t\.me|telegram\.me|www\.t\.me)$/i.test(u.hostname)&&/^\/[a-zA-Z0-9_]+\/?$/.test(u.pathname)){return 'https://t.me/'+u.pathname.replace(/^\/|\/$/g,'').toLowerCase()}u.hash='';return u.href;}
-function render(){const grid=$('audio-grid');grid.replaceChildren();for(const item of records){let url;try{url=safeUrl(item.url)}catch(e){continue}const card=document.createElement('article');card.className='audio-card';const type=document.createElement('small');type.textContent=(new URL(url).hostname==='t.me'?'Telegram':'🌐 '+new URL(url).hostname)+' · '+item.language;const h=document.createElement('h3');h.textContent=item.title;const desc=document.createElement('p');desc.textContent=item.description||'';const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=t().open+' ↗';card.append(type,h,desc,link);grid.append(card)}}
+function render(){
+ const grid=$('audio-grid');grid.replaceChildren();
+ for(const item of records){let url;try{url=safeUrl(item.url)}catch(e){continue}
+  const host=new URL(url).hostname.toLowerCase(),kind=host==='t.me'?'telegram':(/(^|\.)youtube\.com$/.test(host)||host==='youtu.be')?'youtube':'web';
+  const card=document.createElement('article');card.className='audio-card audio-compact';
+  const link=document.createElement('a');link.className='audio-resource';link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.setAttribute('aria-label',item.title+' · '+t().open);if(item.description)link.title=item.description;
+  const circle=document.createElement('span');circle.className='audio-orbit audio-'+kind;circle.setAttribute('aria-hidden','true');
+  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 64 64');svg.setAttribute('aria-hidden','true');
+  if(kind==='telegram'){const p=document.createElementNS(ns,'path');p.setAttribute('d','M12 30.2 51.5 15.1c2-.7 3.2.6 2.5 3.3l-7 32.4c-.5 2.1-1.8 2.7-3.6 1.4L32.2 44l-5.5 5.4c-.6.6-1.1 1.1-2 1.1l.8-12 21-19c.9-.8-.2-1.2-1.4-.4L19.2 35.4 8 31.8c-2.4-.8-2.4-2.4 4-1.6Z');p.setAttribute('fill','white');svg.append(p)}
+  else if(kind==='youtube'){const r=document.createElementNS(ns,'rect');r.setAttribute('x','8');r.setAttribute('y','16');r.setAttribute('width','48');r.setAttribute('height','32');r.setAttribute('rx','9');r.setAttribute('fill','#ff382f');const p=document.createElementNS(ns,'path');p.setAttribute('d','M28 24v16l14-8z');p.setAttribute('fill','white');svg.append(r,p)}
+  else{const c=document.createElementNS(ns,'circle');c.setAttribute('cx','32');c.setAttribute('cy','32');c.setAttribute('r','21');c.setAttribute('fill','none');c.setAttribute('stroke','#f8dba0');c.setAttribute('stroke-width','3');const p=document.createElementNS(ns,'path');p.setAttribute('d','M11 32h42M32 11c-17 15-17 27 0 42M32 11c17 15 17 27 0 42');p.setAttribute('fill','none');p.setAttribute('stroke','#f8dba0');p.setAttribute('stroke-width','2.5');svg.append(c,p)}
+  circle.append(svg);
+  const name=document.createElement('h3');name.textContent=item.title;
+  const meta=document.createElement('small');meta.textContent=(kind==='telegram'?'Telegram':kind==='youtube'?'YouTube':host)+' · '+item.language;
+  link.append(circle,name,meta);card.append(link);grid.append(card)
+ }
+}
 function registered(s){return !!(s?.access_token && s?.user?.id && s.user.is_anonymous===false)}
 function updateAuthUI(){const allowed=registered(account);$('audio-add').hidden=!allowed;$('audio-login').hidden=allowed||!authReady||authFailed;$('audio-login').textContent=t().authLogin;$('audio-auth-note').textContent=allowed?'':!authReady?t().authWait:authFailed?t().authUnavailable:t().authRequired;if(!allowed)formOpen(false)}
 function localize(){const d=t();$('audio-toggle').textContent='🎧 '+d.title;$('audio-title').textContent='🎧 '+d.title;$('audio-locale').value=locale;for(const [id,k] of Object.entries({'audio-intro':'intro','audio-name-label':'name','audio-url-label':'url','audio-language-label':'language','audio-desc-label':'desc','audio-note':'note','audio-submit':'submit','audio-cancel':'cancel'}))$(id).textContent=d[k];$('audio-add').textContent='＋ '+d.add;$('audio-load-status').textContent=loadState?d[loadState]:'';$('audio-submit-status').textContent=submitState?d[submitState]:'';render();updateAuthUI()}
