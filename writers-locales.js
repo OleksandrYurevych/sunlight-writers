@@ -39,7 +39,7 @@ style.textContent=`
 document.head.append(style);
 function flagEmoji(flag){return String.fromCodePoint(...Array.from(flag.toUpperCase(),c=>127397+c.charCodeAt(0)))}
 function flag(flagCode){
- const box=document.createElement('span');box.className='wl-flag';box.setAttribute('aria-hidden','true');
+ const box=document.createElement('span');box.className='wl-flag';box.setAttribute('aria-hidden','true');if(flagCode==='ru'){box.textContent='RU';box.style.cssText='display:inline-grid;place-items:center;color:#f4d18b;background:#26323e;font:700 10px Arial';return box}
  const fallback=document.createElement('span');fallback.className='wl-flag-emoji';fallback.textContent=flagEmoji(flagCode);box.append(fallback);
  const img=document.createElement('img');img.alt='';img.width=23;img.height=17;img.decoding='async';img.loading='lazy';img.addEventListener('error',()=>img.remove(),{once:true});img.src='https://flagcdn.com/w40/'+flagCode+'.png';box.append(img);return box
 }
