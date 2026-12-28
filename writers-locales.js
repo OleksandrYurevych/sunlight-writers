@@ -47,7 +47,7 @@ const picker=document.createElement('details');picker.id='writers-language';pick
 const summary=document.createElement('summary'),list=document.createElement('div');list.id='writers-language-list';list.className='writers-language-list';list.setAttribute('role','group');summary.setAttribute('aria-controls',list.id);picker.append(summary,list);main?.prepend(picker);
 const buttons=new Map();
 for(const [c,name,f] of LAN){
- const b=document.createElement('button');b.type='button';b.lang=c;b.dataset.language=c;b.setAttribute('aria-pressed','false');
+ const b=document.createElement('button');b.type='button';b.lang=c;b.dataset.language=c;b.setAttribute('aria-label',name);b.setAttribute('aria-pressed','false');
  const n=document.createElement('span');n.dir='auto';n.textContent=name;b.append(flag(f),n);
  b.addEventListener('click',()=>{apply(c,true);picker.open=false;summary.focus()});list.append(b);buttons.set(c,b)
 }
@@ -56,13 +56,14 @@ if(select){
  select.addEventListener('change',()=>apply(select.value,false))
 }
 function setText(el,value){if(el)el.textContent=value}
-function apply(next,notify=true){
+function apply(next,notify=true,updateUrl=true){
  const c=valid(next)||'en';current=c;persist(c);
+ if(updateUrl){try{const url=new URL(location.href);url.searchParams.set('lang',c);if(location.href!==url.href)history.replaceState(history.state,'',url.href)}catch{}}
  const [code,name,f,langLabel,brandText,titleText]=all.get(c), p=TEXT[c];
  const root=document.documentElement;root.lang=c;root.dir=rtl.has(c)?'rtl':'ltr';
  setText(brand,brandText);setText(title,titleText);setText(intro,p[0]);setText(motto,p[1]);setText(youtube,'YouTube · '+p[2]);setText(facebook,'Facebook · '+p[3]);setText(awardTitle,p[4]);setText(awardBody,p[5]);
  if(awardBody)awardBody.lang=c;if(awardEn)awardEn.hidden=true;
- setText(back,'← '+brandText);document.title=titleText+' | '+brandText;
+ setText(back,'← '+brandText);main?.querySelector('nav')?.setAttribute('aria-label',p[3]);document.title=titleText+' | '+brandText;
  const desc=document.querySelector('meta[name="description"]');if(desc)desc.content=brandText+' — '+p[0];
  const n=document.createElement('span');n.lang=c;n.dir='auto';n.textContent=name;const arrow=document.createElement('span');arrow.className='wl-chevron';arrow.setAttribute('aria-hidden','true');arrow.textContent='▾';
  summary.replaceChildren(flag(f),n,arrow);summary.setAttribute('aria-label',langLabel+': '+name);summary.title=langLabel+': '+name;list.setAttribute('aria-label',langLabel);
@@ -73,5 +74,5 @@ document.addEventListener('click',e=>{if(picker.open&&!picker.contains(e.target)
 picker.addEventListener('keydown',e=>{if(e.key==='Escape'){picker.open=false;summary.focus()}});
 window.addEventListener('storage',e=>{if(e.key===globalKey){const next=valid(e.newValue);if(next&&next!==current)apply(next,true)}});
 window.SLWritersLocale={audio,apply,get:()=>current};
-apply(current,false)
+apply(current,false,false)
 })();
