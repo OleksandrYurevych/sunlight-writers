@@ -128,6 +128,7 @@ nav a:hover,.audio-btn:hover,nav a:focus-visible{background:linear-gradient(145d
 <a class="back" href="https://oleksandryurevych.github.io/light-of-the-sun/">← Light of the Sun</a>
 <footer>#LightoftheSun · #Sunlightwriters · #OleksandrYurevych</footer>
 </main>
+<script src="./writers-locales.js?v=20261228-1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0"></script><script src="https://oleksandryurevych.github.io/sunlight-points/account-badges.js?v=20261217-sun-coin"></script>
 <script>
 (function(){
@@ -141,13 +142,14 @@ en:{authWait:'Checking your account…',authRequired:'Only registered users can 
 uk:{authWait:'Перевіряємо ваш обліковий запис…',authRequired:'Додавати картки можуть лише зареєстровані користувачі. Увійдіть до Light of the Sun і поверніться сюди.',authLogin:'Увійти до Light of the Sun ↗',authUnavailable:'Сервіс входу недоступний. Оновіть сторінку.',authExpired:'Сеанс завершився. Увійдіть повторно.',title:'Аудіокниги',intro:'Знаходьте канали, сайти та бібліотеки аудіокниг різними мовами.',add:'Додати ресурс аудіокниг',name:'Назва ресурсу',url:'Посилання на сайт або канал',language:'Мова аудіокниг',desc:'Короткий опис (необов’язково)',note:'Лише легальні джерела аудіокниг. Нові картки перевіряються перед публікацією.',submit:'Надіслати на перевірку',cancel:'Скасувати',open:'Відкрити ресурс',loading:'Завантаження ресурсів…',loadError:'Не вдалося оновити каталог. Рекомендовані ресурси доступні.',sent:'Дякуємо! Картку надіслано на перевірку.',duplicate:'Це посилання вже додано на перевірку або опубліковано.',error:'Не вдалося надіслати. Спробуйте ще раз.',invalid:'Введіть дійсне HTTPS-посилання або @канал Telegram.',invalidFields:'Заповніть обов’язкові поля.'},
 ru:{authWait:'Проверяем ваш аккаунт…',authRequired:'Добавлять карточки могут только зарегистрированные пользователи. Войдите в Light of the Sun и вернитесь сюда.',authLogin:'Войти в Light of the Sun ↗',authUnavailable:'Сервис авторизации недоступен. Обновите страницу.',authExpired:'Сеанс завершился. Войдите повторно.',title:'Аудиокниги',intro:'Находите каналы, сайты и библиотеки аудиокниг на разных языках.',add:'Добавить ресурс аудиокниг',name:'Название ресурса',url:'Ссылка на сайт или канал',language:'Язык аудиокниг',desc:'Краткое описание (необязательно)',note:'Только легальные источники аудиокниг. Новые карточки проверяются перед публикацией.',submit:'Отправить на проверку',cancel:'Отмена',open:'Открыть ресурс',loading:'Загрузка ресурсов…',loadError:'Не удалось обновить каталог. Рекомендованные ресурсы доступны.',sent:'Спасибо! Карточка отправлена на проверку.',duplicate:'Эта ссылка уже предложена или опубликована.',error:'Не удалось отправить. Попробуйте ещё раз.',invalid:'Введите действительную HTTPS-ссылку или @канал Telegram.',invalidFields:'Заполните обязательные поля.'}
 };
+Object.assign(translations,window.SLWritersLocale?.audio||{});
 const featured=[
 {title:'Архів Бізнес Аудіокниг Українською',url:'https://t.me/abizbookua',language:'Українська',description:'Архів аудіокниг про бізнес, фінанси та саморозвиток.'},
 {title:'Бізнес Аудіокниги Українською',url:'https://t.me/abizbook',language:'Українська',description:'Бізнес-література, фінанси та особистий розвиток.'},
 {title:'AB Publishing · Аудиокниги',url:'https://www.youtube.com/@-audioknigi',language:'Русский',description:'Канал издательства AB Publishing на YouTube.'}];
-let records=featured,locale=(navigator.language||'en').slice(0,2),loadState='',submitState='',busy=false,loaded=false;
+let records=featured,locale=window.SLWritersLocale?.get()||(navigator.language||'en').slice(0,2),loadState='',submitState='',busy=false,loaded=false;
 if(!translations[locale])locale='en';
-try{const saved=localStorage.getItem('sunlight-writers-audio-language');if(translations[saved])locale=saved}catch(e){}
+if(!window.SLWritersLocale)try{const saved=localStorage.getItem('sunlight-writers-audio-language');if(translations[saved])locale=saved}catch(e){}
 const t=()=>translations[locale];
 function safeUrl(input){let raw=input.trim();if(/^@[a-zA-Z0-9_]{5,32}$/.test(raw))raw='https://t.me/'+raw.slice(1);if(/^(?:t\.me|telegram\.me)\//i.test(raw))raw='https://'+raw;let u=new URL(raw);if(u.protocol!=='https:'||u.username||u.password||!u.hostname.includes('.'))throw Error('url');if(/^(t\.me|telegram\.me|www\.t\.me)$/i.test(u.hostname)&&/^\/[a-zA-Z0-9_]+\/?$/.test(u.pathname)){return 'https://t.me/'+u.pathname.replace(/^\/|\/$/g,'').toLowerCase()}u.hash='';return u.href;}
 function render(){
