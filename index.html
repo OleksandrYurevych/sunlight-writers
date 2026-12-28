@@ -86,9 +86,25 @@ nav a:hover,.audio-btn:hover,nav a:focus-visible{background:linear-gradient(145d
 <script defer src="https://oleksandryurevych.github.io/sunlight-points/site-analytics.js?v=3809740"></script>
 
 <link rel="stylesheet" href="./sl-mobile-ui-v1.css" media="(max-width: 760px)">
-<script defer src="https://oleksandryurevych.github.io/sunlight-points/sun-presence.js?v=cb2d326"></script>
+<script defer src="https://oleksandryurevych.github.io/sunlight-points/sun-presence.js?v=compact-refresh-20261228"></script>
 <link rel="stylesheet" href="library-living.css?v=1"><script defer src="library-living.js?v=1"></script>
-</head>
+<style id="writers-viewport-fit">
+@media screen and (min-width:700px) and (min-height:500px){
+ body{box-sizing:border-box;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:12px 20px calc(var(--writers-ticker-height,38px) + 12px)}
+ body>main{flex:none;margin:auto 0;width:min(100%,760px);padding:clamp(16px,3.3dvh,36px) clamp(19px,4vw,50px)}
+ main>.sun{font-size:clamp(41px,7dvh,58px);line-height:1.1}
+ main>h1{font-size:clamp(36px,6.4dvh,65px);margin:clamp(9px,1.7dvh,18px) 0}
+ main>p{font-size:clamp(13px,1.65dvh,16px);margin:clamp(5px,1.15dvh,12px) 0}
+ main>p em{font-size:clamp(18px,2.45dvh,22px)}
+ main>nav{margin:clamp(12px,2.5dvh,25px) 0;gap:8px}
+ main>nav :is(a,.audio-btn){min-height:36px;padding:9px 14px}
+ #annual-poetry-award{margin:clamp(7px,1.6dvh,17px) auto 8px!important;padding:clamp(12px,2.1dvh,20px) 15px!important}
+ #annual-poetry-award-title{margin:4px 0!important}
+ main>footer{margin-top:clamp(9px,2dvh,18px)}
+ #sl-project-knowledge-ticker{position:fixed!important;bottom:0!important;left:0!important;right:0!important;width:100%!important;max-width:100%!important;margin:0!important;z-index:90!important}
+}
+@media screen and (min-width:700px) and (min-height:500px) and (max-height:690px){body{padding-top:7px}body>main{padding:13px 24px}main>.sun{font-size:36px}main>h1{font-size:clamp(33px,5.6dvh,40px);margin:7px 0}main>nav{margin:10px 0}#annual-poetry-award{padding:10px 12px!important}#annual-poetry-award p{margin:4px 0!important;font-size:12px!important}main>footer{margin-top:7px}}
+</style><script>(()=>{const mq=matchMedia("(min-width:700px) and (min-height:500px)");let observed=null,ro=null;function measure(){const t=document.getElementById("sl-project-knowledge-ticker");if(!t)return;document.documentElement.style.setProperty("--writers-ticker-height",Math.max(31,Math.ceil(t.getBoundingClientRect().height))+"px");if(observed!==t&&typeof ResizeObserver!=="undefined"){ro?.disconnect();ro=new ResizeObserver(measure);ro.observe(t);observed=t}}function boot(){measure();new MutationObserver(()=>{if(!observed&&mq.matches)measure()}).observe(document.body,{childList:true});mq.addEventListener?.("change",measure);window.addEventListener("resize",measure,{passive:true})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot()})();</script></head>
 <body><main>
 <div class="sun" aria-hidden="true">☀</div>
 <div class="brand">Light of the Sun</div>
