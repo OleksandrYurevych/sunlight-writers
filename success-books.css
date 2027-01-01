@@ -1,0 +1,29 @@
+/* Reading directory: amber glass, typography rather than reproduced cover art. */
+.success-books{margin:20px 0 28px;text-align:start;border:1px solid #f9ad51;border-radius:16px;background:linear-gradient(145deg,#572a115e,#2d170dbd);padding:clamp(12px,3vw,22px);box-shadow:inset 0 0 22px #ffc35913;scroll-margin-top:16px}
+.success-books h2{font:700 clamp(24px,5vw,32px)/1.15 "Cormorant Garamond",Georgia,serif;margin:0;color:#ffe1ad;overflow-wrap:anywhere}
+.success-books .sb-intro,.success-books .sb-warning{font:500 13px/1.6 "Manrope",system-ui,sans-serif;margin:.65rem 0;color:#ffecd0}
+.success-books .sb-warning{background:#34190fbb;border-inline-start:3px solid #ffcc88;border-radius:7px;padding:9px}
+.success-books .sb-filters{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:8px;align-items:end;margin:10px 0}
+.success-books .sb-filters label{display:flex;flex-direction:column;gap:4px;font:650 12px/1.35 system-ui;color:#ffe0ac;min-width:0;overflow-wrap:anywhere}
+.success-books input,.success-books select,.success-books button{font:inherit;min-height:44px;width:100%;min-width:0;border:1px solid #ffbf70;border-radius:9px;padding:8px;color:#fff6dc;background:#6d3518}
+.success-books input::placeholder{color:#e1c1a6}
+.success-books button{cursor:pointer;font-weight:700;font-size:13px;background:linear-gradient(145deg,#ac591e,#733512)}
+.success-books #sb-count{font:650 13px/1.4 system-ui;color:#ffda9c;margin:10px 0}
+.success-books .sb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.success-books .sb-card{display:flex;flex-direction:column;gap:7px;min-width:0;padding:12px;border:1px solid #e8a15c80;border-radius:13px;background:linear-gradient(150deg,#66371fbf,#30180fcf);box-shadow:0 4px 10px #200c0550}
+.success-books .sb-card-head{display:flex;align-items:center;gap:9px;min-width:0}
+.success-books .sb-icon{display:grid;place-items:center;width:36px;height:36px;background:radial-gradient(ellipse at 30% 20%,#b77b3b,#5b2d15);color:#ffdeb2;border:1px solid #ffc378;border-radius:11px;flex:none;font-size:19px}
+.success-books .sb-head-copy{display:flex;flex-direction:column;min-width:0;gap:2px}
+.success-books .sb-category{font:650 12px/1.2 system-ui;color:#ffce90;overflow-wrap:anywhere}
+.success-books .sb-year,.success-books .sb-translation-label,.success-books .sb-fallback{font:500 11px/1.3 system-ui;color:#f0c18e;overflow-wrap:anywhere}
+.success-books .sb-name{font:700 18px/1.25 "Manrope",system-ui,sans-serif;margin:0;color:#fff1d1;overflow-wrap:anywhere}
+.success-books .sb-author,.success-books .sb-original,.success-books .sb-note{font:500 13px/1.5 "Manrope",system-ui,sans-serif;margin:0;color:#ffe7bf;overflow-wrap:anywhere}
+.success-books .sb-author{font-weight:650;color:#f9cf97}
+.success-books .sb-original{font-size:11px;color:#eec194}
+.success-books .sb-source{display:flex;min-height:42px;align-items:center;justify-content:center;margin-top:auto;padding:8px;border:1px solid #d99d5b;border-radius:8px;background:#713813;color:#ffebca;font:700 12px/1.3 system-ui;text-decoration:none;text-align:center;overflow-wrap:anywhere}
+.success-books button:hover,.success-books .sb-source:hover{background:#a4531e}
+.success-books :focus-visible,#success-books-toggle:focus-visible{outline:2px solid #ffe2a6!important;outline-offset:3px}
+.success-books #sb-more{display:block;margin:14px auto 0;max-width:230px}
+.success-books #sb-more[hidden]{display:none!important}
+.success-books .sb-empty{grid-column:1/-1;text-align:center;padding:15px}
+@media(max-width:560px){.success-books .sb-filters{grid-template-columns:1fr 1fr}.success-books .sb-filters label:first-child{grid-column:1/-1}.success-books .sb-grid{grid-template-columns:1fr}.success-books .sb-card{padding:12px}}

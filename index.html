@@ -123,6 +123,7 @@ nav a:hover,.audio-btn:hover,nav a:focus-visible{background:linear-gradient(145d
 }
 @media screen and (min-width:700px) and (min-height:500px) and (max-height:690px){body{padding-top:7px}body>main{padding:13px 24px}main>.sun{font-size:36px}main>h1{font-size:clamp(33px,5.6dvh,40px);margin:7px 0}main>nav{margin:10px 0}#annual-poetry-award{padding:10px 12px!important}#annual-poetry-award p{margin:4px 0!important;font-size:12px!important}main>footer{margin-top:7px}}
 </style><script>(()=>{const mq=matchMedia("(min-width:700px) and (min-height:500px)");let observed=null,ro=null;function measure(){const t=document.getElementById("sl-project-knowledge-ticker");if(!t)return;document.documentElement.style.setProperty("--writers-ticker-height",Math.max(31,Math.ceil(t.getBoundingClientRect().height))+"px");if(observed!==t&&typeof ResizeObserver!=="undefined"){ro?.disconnect();ro=new ResizeObserver(measure);ro.observe(t);observed=t}}function boot(){measure();new MutationObserver(()=>{if(!observed&&mq.matches)measure()}).observe(document.body,{childList:true});mq.addEventListener?.("change",measure);window.addEventListener("resize",measure,{passive:true})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot()})();</script><style id="sl-responsive-audit-20261230">@media screen{body>main,main>nav,.audiobooks,.audio-top,.audio-form,.audio-actions{min-width:0;max-width:100%}main :is(h1,h2,h3,p,footer),main nav a,.audio-btn,.audio-card a{overflow-wrap:anywhere}.audio-top>*,.audio-actions>*,.audio-form label{min-width:0;max-width:100%}.audio-top select{max-width:100%;min-width:0}.audio-actions button{flex:1 1 min(140px,100%)}main nav :is(a,button){max-width:100%;white-space:normal;text-align:center}}@media screen and (max-width:420px){.audio-orbit{max-width:100%;aspect-ratio:1;height:auto}.audio-actions button{min-height:44px}}</style>
+<link rel="stylesheet" href="success-books.css?v=1">
 </head>
 <body><main>
 <div class="sun" aria-hidden="true">☀</div>
@@ -135,6 +136,7 @@ nav a:hover,.audio-btn:hover,nav a:focus-visible{background:linear-gradient(145d
 <a href="https://youtube.com/@writerssun?si=WD5cQ-1ax1qL8Q9A">YouTube · Poetry &amp; readings</a>
 <a href="https://www.facebook.com/groups/writerssun/">Facebook · Community</a>
 <button class="audio-btn" id="audio-toggle" type="button" aria-controls="audiobooks" aria-expanded="false">🎧 Audiobooks</button>
+<button class="audio-btn" id="success-books-toggle" type="button" aria-controls="success-books" aria-expanded="false">📚 Success literature</button>
 </nav>
 <section class="audiobooks" id="audiobooks" hidden aria-labelledby="audio-title">
 <div class="audio-top"><h2 id="audio-title">🎧 Audiobooks</h2><select id="audio-locale" aria-label="Audiobook directory language"><option value="en">English</option><option value="uk">Українська</option><option value="ru">Русский</option></select></div>
@@ -152,6 +154,16 @@ nav a:hover,.audio-btn:hover,nav a:focus-visible{background:linear-gradient(145d
 </form><p class="audio-status" id="audio-submit-status" role="status"></p>
 </section>
 
+<section class="success-books" id="success-books" hidden aria-labelledby="sb-title">
+<h2 id="sb-title">📚 Success literature</h2>
+<p id="sb-intro" class="sb-intro">A reading catalog for personal growth, practical skills and good judgment.</p>
+<p id="sb-warning" class="sb-warning" role="note">Original reading notes; translated titles are descriptive, not certified edition titles. Links lead to legitimate book pages, not free copies. Read critically: no guaranteed wealth or results.</p>
+<div class="sb-filters">
+<label for="sb-search"><span id="sb-search-label">Search title, author or topic</span><input id="sb-search" type="search" autocomplete="off"></label>
+<label for="sb-topic"><span id="sb-topic-label">Topic</span><select id="sb-topic"></select></label>
+<button id="sb-reset" type="button">Reset</button>
+</div><p id="sb-count" role="status" aria-live="polite"></p><div class="sb-grid" id="sb-grid"></div><button id="sb-more" type="button" hidden>Show more</button>
+</section>
 <section id="annual-poetry-award" aria-labelledby="annual-poetry-award-title" style="margin:24px auto 10px;padding:20px 18px;max-width:560px;border:1px solid #c79a5a;border-radius:16px;background:linear-gradient(145deg,#c56b2078,#85330791);box-shadow:inset 0 0 20px #d6a86515,0 8px 24px #0004">
 <div aria-hidden="true" style="font-size:26px;color:#ffd781">✒️</div>
 <h2 id="annual-poetry-award-title" style="font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(22px,4vw,31px);font-weight:700;margin:6px 0;color:#ffd793">Poetry Award · Поетична премія</h2>
@@ -218,5 +230,8 @@ localize();
 try{authClient=window.supabase.createClient('https://dodueoapkduhgwtuanrq.supabase.co',key,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});const roleHost=document.createElement('span');document.querySelector('main .brand').after(roleHost);window.lpAccountBadges?.attachRoles(authClient,roleHost);authClient.auth.onAuthStateChange((_event,s)=>{authEpoch++;account=s;authReady=true;authFailed=false;updateAuthUI()});async function syncAuth(){const epoch=++authEpoch;try{const result=await authClient.auth.getSession();if(epoch!==authEpoch)return;if(result.error)throw result.error;account=result.data.session;authFailed=false}catch(e){if(epoch!==authEpoch)return;account=null;authFailed=true}authReady=true;updateAuthUI()}syncAuth();window.addEventListener('focus',syncAuth);document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncAuth()});}catch(e){authReady=true;authFailed=true;updateAuthUI()}
 })();
 </script>
+<script defer src="success-books-data.js?v=1"></script>
+<script defer src="success-books-locales-a.js?v=1"></script>
+<script defer src="success-books.js?v=1"></script>
 </body>
 </html>
