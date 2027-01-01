@@ -230,12 +230,12 @@ localize();
 try{authClient=window.supabase.createClient('https://dodueoapkduhgwtuanrq.supabase.co',key,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});const roleHost=document.createElement('span');document.querySelector('main .brand').after(roleHost);window.lpAccountBadges?.attachRoles(authClient,roleHost);authClient.auth.onAuthStateChange((_event,s)=>{authEpoch++;account=s;authReady=true;authFailed=false;updateAuthUI()});async function syncAuth(){const epoch=++authEpoch;try{const result=await authClient.auth.getSession();if(epoch!==authEpoch)return;if(result.error)throw result.error;account=result.data.session;authFailed=false}catch(e){if(epoch!==authEpoch)return;account=null;authFailed=true}authReady=true;updateAuthUI()}syncAuth();window.addEventListener('focus',syncAuth);document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncAuth()});}catch(e){authReady=true;authFailed=true;updateAuthUI()}
 })();
 </script>
-<script defer src="success-books-data.js?v=1"></script>
+<script defer src="success-books-data.js?v=2-search"></script>
 <script defer src="success-books-locales-a.js?v=1"></script>
 <script defer src="success-books-locales-b.js?v=1"></script>
 <script defer src="success-books-locales-c.js?v=1"></script>
 <script defer src="success-books-locales-d.js?v=1"></script>
 <script defer src="success-books-locales-e.js?v=1"></script>
-<script defer src="success-books.js?v=1"></script>
+<script defer src="success-books.js?v=2-search"></script>
 </body>
 </html>

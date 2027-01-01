@@ -4,11 +4,11 @@ const U={"en":["Success literature","A reading catalog for personal growth, prac
 const books=w.SL_SUCCESS_BOOKS||[],categories={communication:13,habits:14,leadership:15,growth:16,negotiation:17,finance:18,thinking:19,wellbeing:20},icons={communication:'💬',habits:'◷',leadership:'♟',growth:'🌱',negotiation:'🤝',finance:'◈',thinking:'◉',wellbeing:'☀'},root=d.getElementById('success-books'),toggle=d.getElementById('success-books-toggle');if(!root||!toggle||books.length!==40)return;
 const $=id=>d.getElementById('sb-'+id),query=$('search'),topic=$('topic'),grid=$('grid'),more=$('more');let lang='en',words=U.en,limit=8;
 const node=(tag,cls,txt)=>{let x=d.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x;};
-const norm=s=>String(s).normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().trim();
+const norm=s=>String(s).normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/ґ/g,'г').trim();
 const locales=()=>w.SL_SUCCESS_BOOK_NOTES||{};
 function reading(book,index){const external=locales()[lang];if(Array.isArray(external)&&external.length===books.length&&Array.isArray(external[index])&&external[index].length===2&&external[index].every(x=>typeof x==='string'&&x.trim()))return {entry:external[index],fallback:false};if(book.notes?.[lang])return {entry:book.notes[lang],fallback:false};return {entry:book.notes.en,fallback:true}}
 function render(){
- const needle=norm(query.value),selected=topic.value,rows=books.map((book,index)=>({book,index,n:reading(book,index)})).filter(({book,n})=>(!selected||book.cat===selected)&&(!needle||norm([book.title,book.author,...Object.values(book.authorAliases||{}),book.year,book.notes.uk[0],book.notes.ru[0],n.entry[0],n.entry[1],words[categories[book.cat]],U.en[categories[book.cat]]].join(' ')).includes(needle)));
+ const needle=norm(query.value),selected=topic.value,rows=books.map((book,index)=>({book,index,n:reading(book,index)})).filter(({book,n})=>(!selected||book.cat===selected)&&(!needle||norm([book.title,book.author,...Object.values(book.authorAliases||{}),...(book.searchAliases||[]),book.year,book.notes.uk[0],book.notes.ru[0],n.entry[0],n.entry[1],words[categories[book.cat]],U.en[categories[book.cat]]].join(' ')).includes(needle)));
  $('count').textContent=words[10]+': '+rows.length.toLocaleString(lang)+' / '+books.length.toLocaleString(lang);grid.replaceChildren();let frag=d.createDocumentFragment();if(!rows.length)frag.append(node('p','sb-empty',words[8]));
  for(const {book,n} of rows.slice(0,limit)){
  const card=node('article','sb-card');card.dataset.bookId=book.id;card.dataset.noteLocale=n.fallback?'en':lang;
